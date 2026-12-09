@@ -8,3 +8,11 @@
 .settings-menu a:hover { color: var(--accent); background: var(--accent-soft); }
 .settings-backdrop { position: fixed; z-index: 1000; inset: 0; border: 0; background: rgba(13,16,34,.35); backdrop-filter: blur(3px); }
 @media (min-width: 1200px) { .settings-trigger { top: 26px; right: 26px; } }
+
+.settings-user { display:flex; align-items:center; gap:10px; margin:0 0 13px; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface-muted); }
+.settings-user-avatar { width:35px; height:35px; display:grid; place-items:center; border-radius:11px; color:white; background:linear-gradient(140deg,#7164e8,#a49aff); font-size:10px; font-weight:800; }
+.settings-user>div { display:flex; flex-direction:column; gap:4px; }
+.settings-user strong { color:var(--text); font-size:10px; }
+.settings-user small { color:var(--text-muted); font-size:8px; }
+.settings-menu .settings-logout { display:flex; align-items:center; gap:13px; margin-top:auto; padding:13px; border:1px solid rgba(220,93,104,.2); border-radius:11px; color:#d45d6a; background:rgba(220,93,104,.06); text-align:left; font-size:12px; font-weight:700; }
+.settings-menu .settings-logout i { width:18px; font-size:16px; }

@@ -123,7 +123,7 @@ The backend uses Nodemon for local development.
 
 The current UI is intended to demonstrate layout, navigation and interaction patterns. The following flows are **not connected to production services**:
 
-- Sign-in, account creation and password recovery.
+- Account creation and password recovery. Sign-in uses public, local-only demonstration credentials documented below.
 - Adding or issuing a real payment card.
 - Transfers and bill payments.
 - Loan applications, underwriting or credit offers.
@@ -134,7 +134,7 @@ The current UI is intended to demonstrate layout, navigation and interaction pat
 
 The exchange converter uses fixed example rates. The chat keeps messages in local component state for the current page session. Other financial data displayed in the UI is mock content.
 
-## Security considerations
+## Local demo access\n\nThe frontend includes a local-only demonstration account so all protected pages can be explored without connecting the backend.\n\n| Field | Value |\n| --- | --- |\n| E-mail | `demo@safestbank.com` |\n| Username | `demo` |\n| Password | `Safest@2026` |\n\nThe demo session is stored in the current browser's local storage and remains active after refresh until the user signs out or clears site data. All workspace routes redirect to the sign-in page when no local demo session is present. The Settings menu contains the sign-out action.\n\n> This is a frontend-only gate for UI testing, not real authentication. Credentials are public in the source code and can be bypassed by anyone who can modify browser state or application code. It provides no production security and must be replaced by backend authentication before real user data or financial operations are introduced.\n\n## Security considerations
 
 The existing backend requires a dedicated security implementation before it can handle real users or financial information. At minimum, that work must include:
 
@@ -156,6 +156,7 @@ The existing backend requires a dedicated security implementation before it can 
 | Existing route structure | Preserved |
 | Shared workspace and navigation | Implemented |
 | Light/dark workspace theme | Implemented |
+| Local demonstration sign-in and protected frontend routes | Implemented |
 | Real authentication and authorization | Pending |
 | Backend security hardening | Pending |
 | Real banking and payment integrations | Not implemented |
@@ -163,7 +164,7 @@ The existing backend requires a dedicated security implementation before it can 
 
 ## Contribution and next steps
 
-The visual refresh is complete. The next engineering phase is to harden the backend, implement real authentication, connect the forms to validated API workflows, add automated tests and review deployment configuration.
+The visual refresh and frontend-only demo access flow are complete. The next engineering phase is to harden the backend, replace demo access with real authentication, connect the forms to validated API workflows, add automated tests and review deployment configuration.
 
 ---
 
