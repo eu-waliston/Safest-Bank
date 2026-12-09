@@ -1,72 +1,13 @@
-@import "../../../utilities/varaibles.scss";
-
-.style {
-  position: fixed;
-  z-index: 9999999999999;
-  color: $text-color-1;
-  font-size: 30px;
-  top: 20px;
-  left: 10px;
-  cursor: pointer;
-  transition: all 0.7s;
-}
-
-.navbar {
-  background-color: $master-color;
-  height: 100vh;
-  width: 50%;
-  position: fixed;
-  z-index: 4;
-  transition: 0.6s;
-}
-
-.navbar-toggle {
-  background-color: $master-color;
-  height: 100vh;
-  width: 0;
-  z-index: 9999;
-  position: fixed;
-  transition: 0.6s;
-}
-
-.navbar_itens {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  margin-left: 20%;
-  top: 15%;
-  color: $text-color-1;
-  transition: all 1s;
-}
-
-.navbar_itens-toggle {
-  visibility: hidden;
-  color: transparent;
-}
-
-.navbar_itens {
-  h3 {
-    margin-bottom: 40px;
-    font-size: 16px;
-  }
-}
-
-.nav__item {
-  color: $text-color-1;
-  margin-bottom: 55px;
-  margin-right: 10px;
-}
-
-
-//Resposive Area 
-@media (min-width: $layout-breakpoint-medium) {
-  .bi-list {
-    font-size:3rem;
-  }
-
-  .navbar {
-    background-color: $master-color;
-    width: 15%;
-  }
-
-}
+.primary-menu-trigger { position: fixed; z-index: 1002; top: 22px; left: 20px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 12px; color: var(--text); background: var(--surface); box-shadow: 0 5px 18px rgba(20,25,55,.08); font-size: 18px; }
+.primary-menu { position: fixed; z-index: 1001; inset: 0 auto 0 0; width: 265px; display: flex; flex-direction: column; padding: 27px 19px; border-right: 1px solid var(--border); background: var(--surface); box-shadow: 15px 0 45px rgba(20,25,55,.08); transform: translateX(-110%); transition: transform .25s ease; }
+.primary-menu-open { transform: translateX(0); }
+.menu-brand { display: flex; align-items: center; gap: 10px; padding: 3px 8px 35px; color: var(--text); font-size: 17px; letter-spacing: -.5px; }
+.menu-brand .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px; color: white; background: linear-gradient(135deg,#5548d6,#8c80f1); }
+.menu-brand strong span { font-weight: 400; opacity: .65; }
+.primary-menu-items { display: flex; flex-direction: column; gap: 7px; }
+.primary-menu-items a { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 11px; color: var(--text-muted); text-decoration: none; text-transform: capitalize; font-size: 12px; font-weight: 600; transition: color .2s, background .2s; }
+.primary-menu-items a i { width: 18px; color: var(--accent); font-size: 16px; }
+.primary-menu-items a:hover, .primary-menu-items a:focus-visible { color: var(--accent); background: var(--accent-soft); outline: none; }
+.menu-caption { margin-top: auto; padding: 15px 8px; color: var(--text-muted); font-size: 8px; letter-spacing: 1.4px; }
+.menu-backdrop { position: fixed; z-index: 1000; inset: 0; border: 0; background: rgba(13,16,34,.35); backdrop-filter: blur(3px); }
+@media (min-width: 1200px) { .primary-menu-trigger { top: 26px; left: 26px; } }

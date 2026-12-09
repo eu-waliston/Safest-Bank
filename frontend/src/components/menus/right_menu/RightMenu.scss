@@ -1,84 +1,10 @@
-@import "../../../utilities/varaibles.scss";
-
-.bi-gear-fill {
-  position: fixed;
-  z-index: 999;
-  color: $text-color-1;
-  font-size: 30px;
-  top: 25px;
-  left: 30px;
-  cursor: pointer;
-  margin-left: 80%;
-  font-size: 25px;
-}
-
-.RightNav {
-  background-color: $master-color;
-  height: 100vh;
-  width: 50%;
-  z-index: 4;
-  position: fixed;
-  left: 210px;
-
-  transition: 0.7s;
-}
-
-.RightNav-toggle {
-  left: 420px;
-  position: fixed;
-
-  background-color: $master-color;
-  height: 100vh;
-  width: 50%;
-  z-index: 4;
-  position: fixed;
-
-  transition: 0.7s;
-}
-
-.RightNav > h3 {
-  position: relative;
-  top: 15%;
-  margin-bottom: 40px;
-  color: $text-color-1;
-  font-size: 16px;
-}
-
-.nav__items {
-  position: relative;
-  margin-left: 10%;
-  margin-right: 10px;
-}
-
-.nav__items-toggle {
-  display: none;
-}
-
-.link_itens {
-  color: $text-color-1;
-  text-decoration: none;
-}
-
-.bi-gear-fill:active {
-  transition: 0.7s;
-  transform: rotate(100deg);
-}
-
-//Resposive Area 
-@media (min-width: $layout-breakpoint-medium) {
-  .RightNav-toggle {
-    left: 1900px;
-  }
-  .RightNav {
-    left: 1600px;
-
-  }
-  .bi-gear-fill {
-    top: 30px;
-    margin-left: 95%;
-    font-size:2rem;
-  }
-  .nav__items {
-    margin-left: 8%;
-  }
-}
+.settings-trigger { position: fixed; z-index: 1002; top: 22px; right: 20px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 12px; color: var(--text); background: var(--surface); box-shadow: 0 5px 18px rgba(20,25,55,.08); font-size: 16px; }
+.settings-menu { position: fixed; z-index: 1001; top: 0; right: 0; bottom: 0; width: min(310px, 86vw); display: flex; flex-direction: column; gap: 9px; padding: 88px 22px 25px; border-left: 1px solid var(--border); background: var(--surface); box-shadow: -15px 0 45px rgba(20,25,55,.08); transform: translateX(110%); transition: transform .25s ease; }
+.settings-menu-open { transform: translateX(0); }
+.settings-eyebrow { color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: 1.6px; }
+.settings-menu h2 { margin: 3px 0 22px; color: var(--text); font-size: 22px; letter-spacing: -.7px; }
+.settings-menu a { display: flex; align-items: center; gap: 13px; padding: 13px; border-radius: 11px; color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 600; }
+.settings-menu a i { width: 18px; color: var(--accent); font-size: 16px; }
+.settings-menu a:hover { color: var(--accent); background: var(--accent-soft); }
+.settings-backdrop { position: fixed; z-index: 1000; inset: 0; border: 0; background: rgba(13,16,34,.35); backdrop-filter: blur(3px); }
+@media (min-width: 1200px) { .settings-trigger { top: 26px; right: 26px; } }
