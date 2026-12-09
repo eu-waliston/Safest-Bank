@@ -12,8 +12,13 @@ const transactions = [
 ];
 
 const Account = () => {
-  const [dark, setDark] = React.useState(false);
+  const [dark, setDark] = React.useState(() => window.localStorage.getItem("safest-bank-theme") === "dark");
   const [balanceVisible, setBalanceVisible] = React.useState(true);
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    window.localStorage.setItem("safest-bank-theme", next ? "dark" : "light");
+  };
 
   return (
     <div className={dark ? "account-shell theme-dark" : "account-shell"}>
@@ -22,7 +27,7 @@ const Account = () => {
       <main className="dashboard">
         <header className="dashboard-header">
           <div><span className="dashboard-kicker">OVERVIEW</span><h1>Seu painel financeiro</h1><p>Bem-vindo de volta, We 👋</p></div>
-          <div className="header-actions"><button className="icon-action" onClick={() => setDark(!dark)} aria-label="Alternar tema"><i className={dark ? "bi bi-sun" : "bi bi-moon-stars"} /></button><button className="notification-action" aria-label="Notificações"><i className="bi bi-bell" /><span /></button><div className="avatar">WS</div></div>
+          <div className="header-actions"><button className="icon-action" onClick={toggleTheme} aria-label="Alternar tema"><i className={dark ? "bi bi-sun" : "bi bi-moon-stars"} /></button><button className="notification-action" aria-label="Notificações"><i className="bi bi-bell" /><span /></button><div className="avatar">WS</div></div>
         </header>
         <section className="dashboard-grid">
           <article className="balance-card">

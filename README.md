@@ -1,40 +1,101 @@
 # Safest Bank
 
-Introduzindo o Safest Bank - o seu banco pessoal e seguro na palma da mão! Com o Safest Bank, gerenciar suas finanças nunca foi tão fácil e conveniente. Acesse sua conta a qualquer hora e em qualquer lugar, permitindo que você faça transações bancárias, consulte o saldo, pague contas e transfira dinheiro de forma rápida e segura.
+A modern banking dashboard concept built with React. Safest Bank explores a clean fintech experience for account overview, cards, transfers, payments, savings, financial insights and account preferences.
 
-Nossa interface intuitiva garante que até mesmo os usuários menos experientes em tecnologia possam navegar facilmente pelas funcionalidades do aplicativo. Além disso, a segurança é nossa maior prioridade: implementamos medidas de criptografia avançadas e autenticação em duas etapas para garantir a proteção de suas informações pessoais e financeiras.
+> **Project status:** this repository is a portfolio/demo project. Balances, transactions, profiles, exchange rates and card details shown in the interface are illustrative. Banking operations, identity verification and account authentication are not connected to a production financial service. Do not enter real banking or payment data.
 
-O Safest Bank oferece uma ampla gama de recursos personalizáveis, permitindo que você estabeleça metas financeiras, crie orçamentos detalhados e até mesmo monitore seus gastos por categoria. Mantenha-se atualizado com notificações em tempo real sobre transações e receba dicas financeiras úteis para ajudar a melhorar sua saúde financeira.
+## Experience
 
-Com o Safest Bank, a era das longas filas e deslocamentos até a agência chegou ao fim. Simplifique sua vida financeira e experimente a comodidade do futuro bancário hoje mesmo. Baixe o SmartBank agora e leve o poder do seu banco para onde quer que vá.
+- Responsive sign-in, registration and password-recovery screens.
+- Account dashboard with balance visibility controls and transaction summaries.
+- Card management and a card registration preview.
+- Dedicated screens for payments, transfers, savings, loans and currency conversion.
+- Financial overview with illustrative cash-flow visualization.
+- Profile, privacy and account-preference screens.
+- Shared navigation, consistent component styling and light/dark themes across the authenticated workspace.
+- Portuguese (Brazil) interface and responsive layouts.
 
-### Design do Projeto: 
+## Tech stack
 
-![new-design](https://user-images.githubusercontent.com/82295321/234136774-8fa9d69f-4cd2-41a2-bcf6-50409948e1d4.png)
+**Frontend**
+- React 18
+- React Router
+- Sass / SCSS
+- Bootstrap Icons
 
-## Algumas das tecnologias utilizasdas:
+**Backend**
+- Node.js
+- Express
+- MongoDB
+- Mongoose
 
-### Frontend:  
-    - ReactJS
-    - Scss
-    - React Router Dom
-    - React Icons 
-    - Sass
-    - Styled Componets
-    - Font Aweasome
-### Backend 
-    - NodeJS
-    - Express
-    - Passport 
-    - Helment 
-    - MongoDB
-    - Mongoose
+The current frontend uses Create React App scripts. The backend is a separate Express application.
 
-### Hospegadem
-    - Vercel
-    
-### LINKS:
+## Project structure
 
-FRONT (somente o front da aplicação que fora hospedato utilizando o Vercel)
+```text
+Safest-Bank/
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       │   ├── bank-functions/
+│       │   ├── layout/
+│       │   └── menus/
+│       ├── pages/
+│       ├── routes/
+│       └── utilities/
+└── backend/
+    ├── src/
+    │   ├── config/
+    │   ├── models/
+    │   └── routes/
+    └── Api.js
+```
 
-https://bank-app-dun-zeta.vercel.app/
+## Run locally
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+The development server runs on the Create React App default port, 3000, unless configured otherwise.
+
+### Backend
+
+Create a .env file inside backend/:
+
+```env
+PORT=3333
+DB_URL=mongodb://127.0.0.1:27017/safest-bank
+```
+
+Then run:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+Make sure MongoDB is available at the configured connection URL.
+
+## Important implementation notes
+
+- UI actions that would move money, process payments, issue cards, create loans or update personal records are currently demonstration interactions only.
+- The currency converter uses fixed illustrative values and is not a live exchange-rate service.
+- The support chat is local to the current browser session and is not connected to a support team.
+- The backend still requires a dedicated security and authentication pass before any real user or financial data can be handled. This includes password hashing, authorization, input validation, restricted user-data access, security headers and production CORS configuration.
+- Never deploy this prototype as a real banking product without a complete security review, appropriate compliance work and integrations with regulated financial providers.
+
+## Development
+
+The 2026 interface refresh is maintained on the feature/safest-bank-2026-redesign branch. The redesign preserves the existing route structure while introducing a shared workspace layout and consistent visual language.
+
+---
+
+Built as a software engineering and fintech UI portfolio project.

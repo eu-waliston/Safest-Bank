@@ -1,97 +1,15 @@
 import React from "react";
-import "./Payments.scss";
+import WorkspacePage from "../../layout/WorkspacePage";
 
-import { Link } from "react-router-dom";
-import LeftMenu from "../../menus/left_menu/LeftMenu";
-import RightMenu from "../../menus/right_menu/RightMenu";
+const services=[{name:"Água",detail:"Contas de saneamento",icon:"bi-droplet"},{name:"Energia",detail:"Contas de luz",icon:"bi-lightning-charge"},{name:"Gás",detail:"Distribuição de gás",icon:"bi-fire"},{name:"Compras",detail:"Compras e serviços",icon:"bi-bag"},{name:"Telefone",detail:"Recargas e telefonia",icon:"bi-phone"},{name:"Cartão",detail:"Fatura do cartão",icon:"bi-credit-card"},{name:"Seguros",detail:"Apólices e proteção",icon:"bi-shield-check"},{name:"Moradia",detail:"Aluguel e condomínio",icon:"bi-house"},{name:"Outros",detail:"Outros pagamentos",icon:"bi-three-dots"}];
 
 const Payment = () => {
+  const [selected,setSelected]=React.useState(null);
   return (
-    <>
-      <LeftMenu />
-      <RightMenu />
-      <div className="payment__component">
-        <div className="top__info to__2">
-          <h1 className="top__h1">
-            <Link to={"/account"}>
-              <i class="bi bi-chevron-left"></i>
-            </Link>
-            Payment
-          </h1>
-
-          <div className="account__pay">
-            <div className="pay_balance">
-              <p className="pay__balance">balance</p>
-              <h3 className="money__pay">R$ 4,180.20</h3>
-            </div>
-          </div>
-        </div>
-
-        <div className="principal__itens">
-          <div className="principal__iten">
-            <img src="./images/water.png" alt="icon" className="pay__icon" />
-            <h3 className="pay__function">water</h3>
-          </div>
-
-          <div className="principal__iten">
-            <img
-              src="./images/eletricity.png"
-              alt="icon"
-              className="pay__icon"
-            />
-            <h3 className="pay__function">eletricity</h3>
-          </div>
-
-          <div className="principal__iten">
-            <img src="./images/gas.png" alt="icon" className="pay__icon" />
-            <h3 className="pay__function">gas</h3>
-          </div>
-
-          <div className="principal__iten">
-            <img src="./images/shopping.png" alt="icon" className="pay__icon" />
-            <h3 className="pay__function">shopping</h3>
-          </div>
-
-          <div className="principal__iten">
-            <img src="./images/phone.png" alt="icon" className="pay__icon" />
-            <h3 className="pay__function">phone</h3>
-          </div>
-
-          <div className="principal__iten">
-            <img
-              src="./images/credt-card.png"
-              alt="icon"
-              className="pay__icon"
-            />
-            <h3 className="pay__function">credit card</h3>
-          </div>
-
-          <div className="principal__iten">
-            <img
-              src="./images/insurance.png"
-              alt="icon"
-              className="pay__icon"
-            />
-            <h3 className="pay__function">isnurance</h3>
-          </div>
-
-          <div className="principal__iten">
-            <img src="./images/mortgage.png" alt="icon" className="pay__icon" />
-            <h3 className="pay__function">mortgage</h3>
-          </div>
-
-          <div className="principal__iten">
-            <img
-              src="./images/other-bils.png"
-              alt="icon"
-              className="pay__icon"
-            />
-            <h3 className="pay__function">other bils</h3>
-          </div>
-        </div>
-      </div>
-    </>
+    <WorkspacePage eyebrow="PAYMENTS CENTER" title="Pagamentos" description="Organize suas contas e encontre o tipo de pagamento desejado.">
+      <div className="workspace-grid-three payment-summary"><div className="workspace-stat"><span>Saldo demonstrativo</span><strong>R$ 4.180,20</strong><small>Conta principal</small></div><div className="workspace-stat"><span>Contas agendadas</span><strong>03</strong><small>Dados ilustrativos</small></div><div className="workspace-stat"><span>Pagamentos no mês</span><strong>08</strong><small>Dados ilustrativos</small></div></div>
+      <section className="workspace-card payment-services"><div className="workspace-section-heading"><div><span className="workspace-overline">PAYMENT CATEGORIES</span><h2>O que você deseja pagar?</h2></div></div><div className="payment-service-grid">{services.map((service)=><button type="button" key={service.name} className={selected===service.name?"payment-service payment-service-active":"payment-service"} onClick={()=>setSelected(service.name)}><span><i className={`bi ${service.icon}`} /></span><strong>{service.name}</strong><small>{service.detail}</small></button>)}</div>{selected&&<div className="payment-selection" role="status"><i className="bi bi-check-circle" /><span><strong>{selected} selecionado.</strong> A integração para processar pagamentos ainda não está habilitada.</span></div>}</section>
+    </WorkspacePage>
   );
 };
-
 export default Payment;
