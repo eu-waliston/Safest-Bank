@@ -1,35 +1,66 @@
 # Safest Bank
 
-A modern banking dashboard concept built with React. Safest Bank explores a clean fintech experience for account overview, cards, transfers, payments, savings, financial insights and account preferences.
+A responsive fintech dashboard concept built with **React 18**, **React Router** and **Sass**. Safest Bank explores a modern banking experience for account overview, cards, payments, transfers, savings, financial insights and profile management.
 
-> **Project status:** this repository is a portfolio/demo project. Balances, transactions, profiles, exchange rates and card details shown in the interface are illustrative. Banking operations, identity verification and account authentication are not connected to a production financial service. Do not enter real banking or payment data.
+> [!IMPORTANT]
+> **Portfolio project / UI prototype.** Safest Bank is not a real banking service. Balances, transactions, profile details, card information, financial metrics and exchange rates are illustrative. The interface does not execute transfers or payments, issue cards, grant loans, or connect to a real customer-support team. Do not enter real banking, card or personal information.
 
-## Experience
+## 2026 redesign
 
-- Responsive sign-in, registration and password-recovery screens.
-- Account dashboard with balance visibility controls and transaction summaries.
-- Card management and a card registration preview.
-- Dedicated screens for payments, transfers, savings, loans and currency conversion.
-- Financial overview with illustrative cash-flow visualization.
-- Profile, privacy and account-preference screens.
-- Shared navigation, consistent component styling and light/dark themes across the authenticated workspace.
-- Portuguese (Brazil) interface and responsive layouts.
+The 2026 interface refresh is complete across the application's 15 existing routes. The redesign keeps the original route structure while introducing a shared visual system and a consistent, responsive fintech experience.
+
+### What's included
+
+- Premium fintech visual language with a purple accent palette, refined typography, cards and responsive layouts.
+- Shared workspace layout for the banking sections.
+- Light and dark themes with the selected workspace theme saved in browser local storage.
+- Redesigned account dashboard with balance visibility control, summary metrics, recent activity and shortcuts.
+- Redesigned registration and password-recovery screens.
+- Card-management screen and illustrative card preview.
+- Dedicated experiences for payments, transfers, savings, loans and currency conversion.
+- Financial overview with an illustrative cash-flow chart.
+- Profile, privacy and personal-information screens.
+- Local, session-only customer-support chat demonstration.
+- Updated page metadata and project documentation.
+
+## Application routes
+
+| Route | Screen |
+| --- | --- |
+| `/` | Sign in |
+| `/register` | Create account |
+| `/recover` | Password recovery |
+| `/account` | Account dashboard |
+| `/credit-card` | Card management |
+| `/new-card` | Add-card preview |
+| `/talk-with-us` | Support chat demo |
+| `/privacy` | Privacy and profile details |
+| `/edit-privacy-info` | Edit profile information |
+| `/savings` | Savings goals |
+| `/payments` | Payment categories |
+| `/transfer` | Transfer form demo |
+| `/loan` | Loan simulator demo |
+| `/exchange` | Currency converter demo |
+| `/finance` | Financial overview |
 
 ## Tech stack
 
-**Frontend**
+### Frontend
+
 - React 18
-- React Router
+- React Router DOM
 - Sass / SCSS
 - Bootstrap Icons
+- Create React App
 
-**Backend**
+### Backend
+
 - Node.js
 - Express
 - MongoDB
 - Mongoose
 
-The current frontend uses Create React App scripts. The backend is a separate Express application.
+The frontend and backend are separate applications. The current redesign focuses on the frontend experience; it does not imply that every screen is connected to a live backend workflow.
 
 ## Project structure
 
@@ -55,7 +86,7 @@ Safest-Bank/
 
 ## Run locally
 
-### Frontend
+### 1. Start the frontend
 
 ```bash
 cd frontend
@@ -63,18 +94,22 @@ npm install
 npm start
 ```
 
-The development server runs on the Create React App default port, 3000, unless configured otherwise.
+The Create React App development server starts at `http://localhost:3000` by default.
 
-### Backend
+### 2. Start MongoDB
 
-Create a .env file inside backend/:
+Run a local MongoDB instance or provide a MongoDB connection string that your environment can access.
+
+### 3. Configure and start the backend
+
+Create a `.env` file inside the `backend/` directory:
 
 ```env
 PORT=3333
 DB_URL=mongodb://127.0.0.1:27017/safest-bank
 ```
 
-Then run:
+Install dependencies and start the API:
 
 ```bash
 cd backend
@@ -82,19 +117,53 @@ npm install
 npm run dev
 ```
 
-Make sure MongoDB is available at the configured connection URL.
+The backend uses Nodemon for local development.
 
-## Important implementation notes
+## Prototype boundaries
 
-- UI actions that would move money, process payments, issue cards, create loans or update personal records are currently demonstration interactions only.
-- The currency converter uses fixed illustrative values and is not a live exchange-rate service.
-- The support chat is local to the current browser session and is not connected to a support team.
-- The backend still requires a dedicated security and authentication pass before any real user or financial data can be handled. This includes password hashing, authorization, input validation, restricted user-data access, security headers and production CORS configuration.
-- Never deploy this prototype as a real banking product without a complete security review, appropriate compliance work and integrations with regulated financial providers.
+The current UI is intended to demonstrate layout, navigation and interaction patterns. The following flows are **not connected to production services**:
 
-## Development
+- Sign-in, account creation and password recovery.
+- Adding or issuing a real payment card.
+- Transfers and bill payments.
+- Loan applications, underwriting or credit offers.
+- Real savings deposits and withdrawals.
+- Live foreign-exchange rates or currency transactions.
+- Saving profile changes to a user account.
+- Sending support messages to a real support team.
 
-The 2026 interface refresh is maintained on the feature/safest-bank-2026-redesign branch. The redesign preserves the existing route structure while introducing a shared workspace layout and consistent visual language.
+The exchange converter uses fixed example rates. The chat keeps messages in local component state for the current page session. Other financial data displayed in the UI is mock content.
+
+## Security considerations
+
+The existing backend requires a dedicated security implementation before it can handle real users or financial information. At minimum, that work must include:
+
+- Secure password hashing and credential verification.
+- Authentication, authorization and protected user-specific routes.
+- Input validation and safe error handling.
+- Removal of public endpoints that expose user records.
+- Security headers, restrictive CORS and request protections.
+- Secrets and environment-variable management.
+- Automated tests and a security review.
+
+**Do not deploy this prototype as a real banking product.** A production financial service also requires appropriate regulatory, privacy, compliance and provider-integration work.
+
+## Development status
+
+| Area | Status |
+| --- | --- |
+| 2026 frontend visual redesign | Complete |
+| Existing route structure | Preserved |
+| Shared workspace and navigation | Implemented |
+| Light/dark workspace theme | Implemented |
+| Real authentication and authorization | Pending |
+| Backend security hardening | Pending |
+| Real banking and payment integrations | Not implemented |
+| Production readiness | Not ready |
+
+## Contribution and next steps
+
+The visual refresh is complete. The next engineering phase is to harden the backend, implement real authentication, connect the forms to validated API workflows, add automated tests and review deployment configuration.
 
 ---
 
