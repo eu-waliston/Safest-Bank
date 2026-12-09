@@ -1,259 +1,55 @@
-@import "../../utilities/varaibles.scss";
-
-.account {
-  width: 100%;
-  height: 100vh;
-
-  .top_account {
-    background-color: $second-color;
-
-    .infos__profile {
-      width: 100%;
-      height: 60vh;
-      background-color: $master-color;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-
-      .profile_pic {
-        width: 120px;
-        background-color: $text-color-1;
-        border-radius: 100px;
-        padding: 5px;
-        position: relative;
-        top: 15%;
-      }
-      .your__name {
-        font-size: 20px;
-        position: relative;
-        top: 18%;
-        color: $text-color-1;
-      }
-      .your__email {
-        position: relative;
-        top: 20%;
-        color: $text-color-1;
-        text-transform: none;
-      }
-    }
-
-    .balance__square {
-      position: relative;
-      text-align: center;
-      background-color: $text-color-1;
-      width: 70%;
-      height: 110px;
-      top: -140px;
-      margin-left: 15%;
-      border-radius: 10px;
-      box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.22);
-
-      .tranfer,
-      .op_b,
-      .money {
-        margin-bottom: 18px;
-        position: relative;
-        top: 10px;
-        color: $master-color;
-      }
-
-      .money {
-        color: $master-color;
-        font-size: 22px;
-        position: relative;
-        top: -10px;
-        margin-top: 20px;
-        margin-bottom: 20px;
-      }
-
-      .tranfer {
-        text-decoration: none;
-        color: $text-color-1;
-        background-color: $master-color;
-        text-transform: uppercase;
-        font-size: 0.9rem;
-        width: 110px;
-        height: 38px;
-        position: relative;
-        top: -25px;
-        border-radius: 5px;
-        border: 0.5px solid $second-color;
-      }
-    }
-  }
-
-  .botton_account {
-    background-color: $second-color;
-    .lattest {
-      position: relative;
-      top: -80px;
-      text-align: center;
-      text-transform: uppercase;
-      color: $master-color;
-      font-size: 15px;
-    }
-    .grid__trans {
-      display: flex;
-      column-gap: 25px;
-      position: relative;
-      top: -55px;
-      margin-left: 4%;
-      background-color: $second-color;
-
-      .movings {
-        position: relative;
-        margin-left: 15px;
-        font-size: 15px;
-        h4 {
-          margin-bottom: 13px;
-          font-weight: lighter;
-
-          .fa-circle {
-            margin-right: 10px;
-            color: #b297e6;
-          }
-        }
-      }
-
-      .moving_cash {
-        h4 {
-          font-weight: lighter;
-          margin-bottom: 5px;
-        }
-      }
-    }
-    .more {
-      position: relative;
-      font-size: 15px;
-      margin-left: 75%;
-      color: #b297e6;
-      display: block;
-      top: -25px;
-    }
-  }
-
-  .ft {
-    font-size: 1.1rem;
-  }
-
-  .tts {
-    text-decoration: none;
-    color: #fff;
-  }
-}
-
-
-//Resposive Area 
-@media (min-width: $layout-breakpoint-medium) {
-  .account {
-    .top_account {
-      .infos__profile {
-        .profile_pic {
-          width: 200px;
-          top: 15%;
-        }
-        .your__email {
-          top: 20%;
-          font-size: 1.3rem;
-        }
-      }
-  
-      .balance__square {
-        width: 40%;
-        height: 200px;
-        top: -215px;
-        margin-left: 30%;
-
-        .tranfer,
-        .op_b,
-        .money {
-          margin-bottom: 18px;
-          position: relative;
-          top: 10px;
-          color: $master-color;
-          font-size: 2rem;
-          text-transform: capitalize;
-          margin-bottom: 30px;
-        }
-  
-        .money {
-          color: $master-color;
-          font-size: 22px;
-          position: relative;
-          top: -10px;
-          margin-top: 20px;
-          margin-bottom: 30px;
-        }
-  
-        .tranfer {
-          text-decoration: none;
-          color: $text-color-1;
-          background-color: $master-color;
-          text-transform: uppercase;
-          font-size: 0.9rem;
-          width: 150px;
-          height: 60px;
-          position: relative;
-          top: -5px;
-          border-radius: 5px;
-          border: 0.5px solid $second-color;
-        }
-      }
-    }
-  
-    .botton_account {
-      background-color: $second-color;
-      .lattest {
-        top: -150px;
-        font-size: 1.8rem;
-      }
-      .grid__trans {
-        display: flex;
-        column-gap: 25px;
-        position: relative;
-        top: -55px;
-        margin-left: -4%;
-        background-color: $second-color;
-        justify-content: center;
-        .movings {
-          position: relative;
-          margin-left: 15px;
-          font-size: 1.2rem;
-          h4 {
-            margin-bottom: 13px;
-            font-weight: lighter;
-  
-            .fa-circle {
-              margin-right: 10px;
-              color: $master-color;
-            }
-          }
-        }
-  
-        .moving_cash {
-          h4 {
-            font-weight: lighter;
-            margin-bottom: 13px;
-          }
-        }
-      }
-      .more {
-        position: relative;
-        font-size: 15px;
-        margin-left: 75%;
-        color: #b297e6;
-        display: block;
-        top: -25px;
-      }
-    }
-  
-    .ft {
-      font-size: 1.1rem;
-    }
-  
-    .tts {
-      text-decoration: none;
-      color: #fff;
-    }
-  }
-} 
+.account-shell { min-height: 100vh; color: var(--text); background: var(--surface-muted); transition: background .2s, color .2s; }
+.dashboard { max-width: 1500px; min-height: 100vh; margin: 0 auto; padding: 42px clamp(24px, 5vw, 76px) 24px; }
+.dashboard-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+.dashboard-kicker { color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
+.dashboard-header h1 { margin-top: 8px; color: var(--text); font-size: clamp(24px, 3vw, 34px); letter-spacing: -1.4px; }
+.dashboard-header p { margin-top: 7px; color: var(--text-muted); font-size: 12px; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.icon-action, .notification-action { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 12px; color: var(--text); background: var(--surface); }
+.notification-action span { position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border-radius: 50%; background: #e66b79; }
+.avatar { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: #fff; background: linear-gradient(140deg, #7164e8, #a49aff); font-size: 11px; font-weight: 800; }
+.dashboard-grid { display: grid; grid-template-columns: minmax(260px, 1.5fr) repeat(2, minmax(190px, 1fr)); gap: 18px; }
+.balance-card { position: relative; overflow: hidden; min-height: 205px; padding: 25px 28px; border-radius: 20px; color: #fff; background: linear-gradient(120deg, #5145c8, #7669e9 70%, #9389f3); box-shadow: 0 18px 35px rgba(91,76,215,.18); }
+.balance-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,.78); font-size: 11px; }
+.balance-top button { border: 0; color: #fff; background: transparent; font-size: 16px; }
+.balance-value { position: relative; z-index: 1; margin: 22px 0 27px; font-size: clamp(28px, 3vw, 37px); font-weight: 750; letter-spacing: -1.5px; }
+.balance-foot { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 10px; color: rgba(255,255,255,.75); font-size: 9px; }
+.balance-foot span:first-child { color: #d5ffed; }
+.balance-decoration { position: absolute; right: -48px; bottom: -130px; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025); }
+.metric-card, .content-card { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.metric-card { min-height: 205px; padding: 23px; display: flex; flex-direction: column; align-items: flex-start; }
+.metric-icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 17px; border-radius: 12px; font-size: 16px; }
+.income-icon { color: #159b72; background: #e5f7f0; }
+.expense-icon { color: #d56a77; background: #fff0f1; }
+.metric-card > span { color: var(--text-muted); font-size: 10px; }
+.metric-card strong { margin-top: 8px; color: var(--text); font-size: 23px; letter-spacing: -.8px; }
+.metric-card small { margin-top: 12px; color: var(--success); font-size: 9px; }
+.dashboard-content { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .9fr); gap: 18px; margin-top: 20px; }
+.content-card { padding: 25px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+.section-heading h2, .quick-card h2 { margin-top: 7px; color: var(--text); font-size: 17px; letter-spacing: -.5px; }
+.section-heading > a { color: var(--accent); text-decoration: none; font-size: 10px; font-weight: 700; }
+.transaction-row { display: flex; align-items: center; gap: 13px; padding: 15px 0; border-top: 1px solid var(--border); }
+.transaction-symbol { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 12px; color: var(--accent); background: var(--accent-soft); }
+.transaction-description { display: flex; flex: 1; flex-direction: column; gap: 5px; min-width: 0; }
+.transaction-description strong { overflow: hidden; color: var(--text); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.transaction-description span { color: var(--text-muted); font-size: 9px; }
+.transaction-income, .transaction-expense { font-size: 11px; white-space: nowrap; }
+.transaction-income { color: var(--success); }
+.transaction-expense { color: var(--text); }
+.quick-card h2 { margin-bottom: 22px; }
+.quick-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.quick-actions a { min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--border); border-radius: 13px; color: var(--text); background: var(--surface-muted); text-decoration: none; font-size: 10px; transition: border .2s, transform .2s; }
+.quick-actions a:hover { transform: translateY(-2px); border-color: var(--accent); }
+.quick-actions i { color: var(--accent); font-size: 19px; }
+.security-note { display: flex; gap: 12px; margin-top: 22px; padding: 15px; border-radius: 13px; color: var(--accent); background: var(--accent-soft); }
+.security-note > i { font-size: 18px; }
+.security-note div { display: flex; flex-direction: column; gap: 5px; }
+.security-note strong { color: var(--text); font-size: 10px; }
+.security-note span, .security-note a { color: var(--text-muted); font-size: 9px; line-height: 1.5; }
+.security-note a { color: var(--accent); font-weight: 700; }
+.dashboard-footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 25px; color: var(--text-muted); font-size: 9px; }
+.dashboard-footer span { opacity: .8; }
+@media (max-width: 1050px) { .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .balance-card { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .dashboard { padding: 28px 18px 22px; } .dashboard-header { align-items: flex-start; } .dashboard-grid, .dashboard-content { grid-template-columns: 1fr; } .balance-card { grid-column: auto; } .metric-card { min-height: 165px; } .content-card { padding: 19px; } .dashboard-footer { flex-direction: column; } }
+@media (max-width: 420px) { .dashboard-header h1 { font-size: 23px; } .header-actions { gap: 7px; } .icon-action, .notification-action, .avatar { width: 35px; height: 35px; } .section-heading { align-items: flex-start; flex-direction: column; } .transaction-row { gap: 9px; } .transaction-income, .transaction-expense { font-size: 10px; } }
