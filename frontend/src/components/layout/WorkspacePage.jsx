@@ -3,7 +3,7 @@ import LeftMenu from "../menus/left_menu/LeftMenu";
 import RightMenu from "../menus/right_menu/RightMenu";
 import "./WorkspacePage.scss";
 
-const WorkspacePage = ({ eyebrow = "YOUR FINANCES", title, description, icon = "bi-grid", actions, children }) => {
+const WorkspacePage = ({ eyebrow = "YOUR FINANCES", title, description, actions, children }) => {
   const [dark, setDark] = React.useState(() => window.localStorage.getItem("safest-bank-theme") === "dark");
 
   const toggleTheme = () => {
