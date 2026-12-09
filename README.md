@@ -134,7 +134,37 @@ The current UI is intended to demonstrate layout, navigation and interaction pat
 
 The exchange converter uses fixed example rates. The chat keeps messages in local component state for the current page session. Other financial data displayed in the UI is mock content.
 
-## Local demo access\n\nThe frontend includes a local-only demonstration account so all protected pages can be explored without connecting the backend.\n\n| Field | Value |\n| --- | --- |\n| E-mail | `demo@safestbank.com` |\n| Username | `demo` |\n| Password | `Safest@2026` |\n\nThe demo session is stored in the current browser's local storage and remains active after refresh until the user signs out or clears site data. All workspace routes redirect to the sign-in page when no local demo session is present. The Settings menu contains the sign-out action.\n\n> This is a frontend-only gate for UI testing, not real authentication. Credentials are public in the source code and can be bypassed by anyone who can modify browser state or application code. It provides no production security and must be replaced by backend authentication before real user data or financial operations are introduced.\n\n## Security considerations
+## Local Demo Access
+
+Safest Bank provides a built-in **frontend-only demo account** that allows users to explore the application's protected pages and interface without requiring a backend connection.
+
+### Demo Credentials
+
+| Field | Value |
+| --- | --- |
+| E-mail | `demo@safestbank.com` |
+| Username | `demo` |
+| Password | `Safest@2026` |
+
+### Demo Session Behavior
+
+- **Local persistence:** The demo session is stored in the browser's `localStorage`.
+- **Session continuity:** Authentication state is preserved across page reloads.
+- **Protected routes:** All workspace routes require an active local demo session. Unauthenticated users are automatically redirected to the sign-in page.
+- **Sign-out:** Users can terminate the demo session through the **Settings** menu.
+- **Session cleanup:** Clearing the browser's site data removes the stored session.
+
+### Security Notice
+
+> **Important:** This demonstration mechanism is intended exclusively for frontend development, interface exploration, and functional testing. It does not implement real authentication or authorization.
+
+Demo credentials are publicly accessible in the frontend source code. The local session can be bypassed by modifying browser storage or application code.
+
+This mechanism does not provide production-grade security and must not be used to protect sensitive information, real financial data, or operational transactions.
+
+A proper backend authentication and authorization system must be implemented before introducing real users or financial operations.
+
+## Security Considerations
 
 The existing backend requires a dedicated security implementation before it can handle real users or financial information. At minimum, that work must include:
 
