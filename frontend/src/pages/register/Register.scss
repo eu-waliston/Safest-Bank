@@ -1,130 +1,24 @@
-@import "../../utilities/varaibles.scss";
-
-.register {
-  width: 100%;
-  height: 100vh;
-  background-color: $second-color;
-
-  .top__section {
-    background-color: $master-color;
-    width: 100%;
-    height: 30vh;
-
-    .top__h1 {
-      color: #fff;
-      font-size: 1rem;
-      text-align: center;
-      position: relative;
-      top: 34%;
-    }
-  }
-
-  .bottom__section {
-    width: 100%;
-    height: 50vh;
-    text-transform: capitalize;
-    background-color: $second-color;
-
-    .form {
-      display: grid;
-      text-align: center;
-      align-items: center;
-      align-content: center;
-      position: relative;
-      top: 15%;
-      gap: 20px;
-
-      .input__field {
-        width: 70%;
-        height: 45px;
-        text-align: center;
-        margin-left: 15%;
-        border-radius: 5px;
-        border: 0.5px solid $master-color;
-      }
-
-      .confirm {
-        font-size: 0.9rem;
-        .checkbox {
-          margin-right: 10px;
-        }
-      }
-
-      .btns {
-        .Link {
-          color: $text-color-1;
-          font-size: 0.8rem;
-          text-decoration: none;
-        }
-
-        .bnt_1 {
-          background-color: $master-color;
-          padding: 8px;
-          text-transform: uppercase;
-          margin-right: 10px;
-          border-radius: 5px;
-        }
-
-        .btn_2 {
-          padding: 8px;
-          text-transform: uppercase;
-          margin-left: 10px;
-          border-radius: 5px;
-          color: $master-color;
-          text-decoration: none;
-          font-size: 0.8rem;
-          border: 0.5px solid $master-color;
-        }
-      }
-    }
-  }
-}
-
-
-//Resposive area 
-
-@media (min-width: $layout-breakpoint-medium) {
-  .register {
-    .top__section {
-      .top__h1 {
-        font-size: 3rem;
-        top: 40%;
-      }
-    }
-  
-    .bottom__section {
-
-      .form {
-
-        .input__field {
-          width: 40%;
-          margin-left: 30%;
-        }
-  
-        .btns {
-          .Link {
-            color: $text-color-1;
-            font-size: 0.8rem;
-            text-decoration: none;
-          }
-  
-          .bnt_1 {
-            padding: 15px;
-          }
-  
-          .btn_2 {
-            padding: 15px;
-            text-transform: uppercase;
-            margin-left: 10px;
-            border-radius: 5px;
-            color: $master-color;
-            text-decoration: none;
-            font-size: 0.8rem;
-            border: 0.5px solid $master-color;
-          }
-        }
-      }
-    }
-  }
-
-}
+.auth-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, .9fr) minmax(440px, 1.1fr); background: var(--surface); }
+.auth-aside { min-height: 100vh; padding: 38px clamp(28px, 5vw, 76px); display: flex; flex-direction: column; justify-content: space-between; color: white; background: radial-gradient(circle at 10% 80%, rgba(151,137,255,.3), transparent 34%), linear-gradient(145deg,#17172f,#5145bd 80%,#7164e8); }
+.auth-brand { display: flex; align-items: center; gap: 11px; color: white; text-decoration: none; font-size: 20px; font-weight: 750; }
+.auth-brand > span:last-child { margin-left: -10px; font-weight: 400; opacity: .7; }
+.auth-aside > div { max-width: 490px; padding: 55px 0; }
+.auth-aside .eyebrow { color: #c7c1ff; }
+.auth-aside h1 { margin: 20px 0; font-size: clamp(38px,4.5vw,61px); line-height: 1.08; letter-spacing: -2.8px; }
+.auth-aside p { color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.9; }
+.auth-aside-footer { color: rgba(255,255,255,.5); font-size: 9px; letter-spacing: 1.8px; }
+.auth-content { display: grid; place-items: center; padding: 50px 25px; }
+.auth-form-card { width: min(100%,440px); }
+.auth-form-card h2 { margin-top: 12px; color: var(--text); font-size: 30px; letter-spacing: -1px; }
+.auth-description { margin: 8px 0 24px; color: var(--text-muted); font-size: 12px; }
+.auth-form-card form { display: flex; flex-direction: column; }
+.auth-form-card form > label:not(.auth-consent) { margin: 13px 0 8px; color: var(--text); font-size: 10px; font-weight: 700; }
+.auth-form-card form > input { height: 47px; padding: 0 13px; border: 1px solid var(--border); border-radius: 10px; outline: none; color: var(--text); background: var(--surface-muted); font-size: 11px; }
+.auth-form-card form > input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent); }
+.auth-consent { display: flex; align-items: flex-start; gap: 9px; margin: 19px 0; color: var(--text-muted); font-size: 10px; line-height: 1.6; }
+.auth-consent input { margin-top: 2px; accent-color: var(--accent); }
+.auth-consent a, .auth-switch a { color: var(--accent); font-weight: 700; }
+.auth-form-card form > button { height: 49px; border: 0; border-radius: 11px; color: white; background: linear-gradient(100deg,#5548d6,#796bea); font-size: 11px; font-weight: 750; }
+.auth-form-card form > button i { margin-left: 8px; }
+.auth-switch { margin-top: 22px; text-align: center; color: var(--text-muted); font-size: 10px; }
+@media (max-width: 850px) { .auth-page { grid-template-columns: 1fr; } .auth-aside { min-height: 280px; padding: 25px; } .auth-aside > div { padding: 42px 0 25px; } .auth-aside h1 { max-width: 530px; font-size: 39px; } .auth-aside-footer { display: none; } .auth-content { padding: 45px 24px; } }
