@@ -21,6 +21,9 @@
   --shadow: 0 18px 55px rgba(31, 42, 76, .08);
 }
 
+.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.3); border-radius: 13px; color: white; background: rgba(255,255,255,.13); font-size: 21px; }
+.eyebrow { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { min-width: 320px; background: var(--surface-muted); }
 body { min-width: 320px; min-height: 100vh; font-family: "Inter", "Montserrat", sans-serif; color: var(--text); background: var(--surface-muted); }
