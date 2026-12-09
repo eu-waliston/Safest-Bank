@@ -1,94 +1,14 @@
 import React from "react";
-import "./Finance.scss";
+import WorkspacePage from "../../layout/WorkspacePage";
 
-import LeftMenu from "../../menus/left_menu/LeftMenu";
-import RightMenu from "../../menus/right_menu/RightMenu";
-import { Link } from "react-router-dom";
+const months = [{name:"Jan",income:68,expense:42},{name:"Fev",income:82,expense:48},{name:"Mar",income:58,expense:37},{name:"Abr",income:91,expense:56},{name:"Mai",income:74,expense:44},{name:"Jun",income:96,expense:52}];
+const activity = [{name:"Mercado Central",category:"Alimentação",amount:"- R$ 150,00",icon:"bi-basket2"},{name:"Safest Security",category:"Serviços",amount:"- R$ 89,90",icon:"bi-shield-check"},{name:"Depósito mensal",category:"Poupança",amount:"+ R$ 500,00",icon:"bi-piggy-bank"},{name:"Conta de energia",category:"Moradia",amount:"- R$ 120,00",icon:"bi-lightning"}];
 
-const Finance = () => {
-  return (
-    <>
-      <LeftMenu />
-      <RightMenu />
-
-      <div className="top__info">
-        <h1 className="top__h1">
-          <Link to={"/account"}>
-            <i class="bi bi-chevron-left"></i>
-          </Link>
-          Finances
-        </h1>
-      </div>
-      <hr className="hr" />
-      <div className="finacne___component">
-        <div className="balance">
-          <p>your balance</p>
-          <h1>R$ 500,000.00</h1>
-        </div>
-        <div className="infos">
-          <h1 className="infos__h1">check your moment</h1>
-          <div className="months">
-            <div className="jan">jan</div>
-            <div className="feb">feb</div>
-            <div className="mar">mar</div>
-            <div className="apr">apr</div>
-            <div className="mai">mai</div>
-          </div>
-          <div className="income">
-            <h1 className="income__text">income $ 2,200</h1>
-          </div>
-          <div className="expense">
-            <h1 className="income__text">Expanse $ 10,000.00</h1>
-          </div>
-        </div>
-        <div className="history">
-          <h1 className="history--h1">history</h1>
-          <div className="history__itens">
-            <div className="history__iten">
-              <img
-                src="./images/gas.png"
-                alt="itens"
-                className="histori__img"
-              />
-              <h1>National Gas $150</h1>
-            </div>
-            <div className="history__iten">
-              <img
-                src="./images/insurance.png"
-                alt="itens"
-                className="histori__img"
-              />
-              <h1>Safest Security $150</h1>
-            </div>
-            <div className="history__iten">
-              <img
-                src="./images/mortgage.png"
-                alt="itens"
-                className="histori__img"
-              />
-              <h1>House Deposit $150</h1>
-            </div>
-            <div className="history__iten">
-              <img
-                src="./images/eletricity.png"
-                alt="itens"
-                className="histori__img"
-              />
-              <h1>Light Price $150</h1>
-            </div>
-            <div className="history__iten">
-              <img
-                src="./images/gas.png"
-                alt="itens"
-                className="histori__img"
-              />
-              <h1>national gas $150</h1>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  );
-};
-
+const Finance = () => (
+  <WorkspacePage eyebrow="FINANCIAL INTELLIGENCE" title="Visão financeira" description="Uma visão geral para entender como seu dinheiro se movimenta.">
+    <div className="workspace-grid-three finance-stats"><div className="workspace-stat"><span>Saldo disponível</span><strong>R$ 4.180,20</strong><small><i className="bi bi-arrow-up-right" /> +8,4% no período</small></div><div className="workspace-stat"><span>Receitas no mês</span><strong>R$ 5.100,00</strong><small>Valores demonstrativos</small></div><div className="workspace-stat"><span>Despesas no mês</span><strong>R$ 919,80</strong><small>Valores demonstrativos</small></div></div>
+    <section className="workspace-card finance-chart-card"><div className="workspace-section-heading"><div><span className="workspace-overline">CASH FLOW</span><h2>Receitas e despesas</h2><p>Comparativo ilustrativo dos últimos seis meses.</p></div><div className="finance-legend"><span><i className="legend-income" /> Receitas</span><span><i className="legend-expense" /> Despesas</span></div></div><div className="finance-chart">{months.map((month) => <div className="finance-month" key={month.name}><div className="finance-bars"><span className="finance-bar-income" style={{height:month.income+"%"}} /><span className="finance-bar-expense" style={{height:month.expense+"%"}} /></div><small>{month.name}</small></div>)}</div></section>
+    <section className="workspace-card finance-activity-card"><div className="workspace-section-heading"><div><span className="workspace-overline">RECENT ACTIVITY</span><h2>Movimentações recentes</h2></div><span className="finance-demo-label">DEMONSTRAÇÃO</span></div>{activity.map((item) => <div className="finance-activity-row" key={item.name}><span className="finance-activity-icon"><i className={`bi ${item.icon}`} /></span><span><strong>{item.name}</strong><small>{item.category}</small></span><b className={item.amount.startsWith("+")?"finance-positive":""}>{item.amount}</b></div>)}</section>
+  </WorkspacePage>
+);
 export default Finance;
