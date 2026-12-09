@@ -61,8 +61,8 @@ const Home = () => {
           </form>
           <div className="demo-credentials">
             <div className="demo-credentials-heading"><i className="bi bi-key" /><strong>Credenciais para testar</strong><span>DEMO</span></div>
-            <div><small>Usuário</small><button type="button" onClick={() => setIdentifier(DEMO_LOGIN.email)}>{DEMO_LOGIN.email}<i className="bi bi-copy" /></button></div>
-            <div><small>Senha</small><button type="button" onClick={() => setPassword(DEMO_LOGIN.password)}>{DEMO_LOGIN.password}<i className="bi bi-copy" /></button></div>
+            <div><small>Usuário</small><button type="button" onClick={() => setIdentifier(DEMO_LOGIN.email)}>Usar <i className="bi bi-arrow-down-left" /></button><code>{DEMO_LOGIN.email}</code></div>
+            <div><small>Senha</small><button type="button" onClick={() => setPassword(DEMO_LOGIN.password)}>Usar <i className="bi bi-arrow-down-left" /></button><code>{DEMO_LOGIN.password}</code></div>
             <p>Conta fictícia, validada somente neste navegador. Não utilize senhas reais.</p>
           </div>
           <p className="signup-copy">Ainda não tem uma conta? <Link to="/register">Criar conta</Link></p>
