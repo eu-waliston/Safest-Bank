@@ -3,6 +3,7 @@ import "./Account.scss";
 import LeftMenu from "../../components/menus/left_menu/LeftMenu";
 import RightMenu from "../../components/menus/right_menu/RightMenu";
 import { Link } from "react-router-dom";
+import { useDemoAuth } from "../../auth/DemoAuthContext";
 
 const transactions = [
   { name: "Mercado Central", category: "Alimentação · Hoje, 14:32", amount: "- R$ 128,90", icon: "bi-basket2", type: "expense" },
@@ -12,8 +13,10 @@ const transactions = [
 ];
 
 const Account = () => {
+  const { user } = useDemoAuth();
   const [dark, setDark] = React.useState(() => window.localStorage.getItem("safest-bank-theme") === "dark");
   const [balanceVisible, setBalanceVisible] = React.useState(true);
+  const firstName = user?.name?.split(" ")[0] || "visitante";
   const toggleTheme = () => {
     const next = !dark;
     setDark(next);
@@ -26,9 +29,10 @@ const Account = () => {
       <RightMenu />
       <main className="dashboard">
         <header className="dashboard-header">
-          <div><span className="dashboard-kicker">OVERVIEW</span><h1>Seu painel financeiro</h1><p>Bem-vindo de volta, We 👋</p></div>
-          <div className="header-actions"><button className="icon-action" onClick={toggleTheme} aria-label="Alternar tema"><i className={dark ? "bi bi-sun" : "bi bi-moon-stars"} /></button><button className="notification-action" aria-label="Notificações"><i className="bi bi-bell" /><span /></button><div className="avatar">WS</div></div>
+          <div><span className="dashboard-kicker">OVERVIEW · DEMO</span><h1>Seu painel financeiro</h1><p>Bem-vindo de volta, {firstName} 👋</p></div>
+          <div className="header-actions"><button className="icon-action" onClick={toggleTheme} aria-label="Alternar tema"><i className={dark ? "bi bi-sun" : "bi bi-moon-stars"} /></button><button className="notification-action" aria-label="Notificações"><i className="bi bi-bell" /><span /></button><div className="avatar">WD</div></div>
         </header>
+        <div className="dashboard-demo-banner"><i className="bi bi-info-circle" /><span>Você está usando uma conta local de demonstração. Os dados financeiros exibidos são fictícios.</span></div>
         <section className="dashboard-grid">
           <article className="balance-card">
             <div className="balance-top"><span>Saldo total disponível</span><button onClick={() => setBalanceVisible(!balanceVisible)} aria-label="Mostrar ou ocultar saldo"><i className={balanceVisible ? "bi bi-eye" : "bi bi-eye-slash"} /></button></div>
