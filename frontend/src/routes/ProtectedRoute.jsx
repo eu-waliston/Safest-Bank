@@ -1,8 +1,8 @@
 import React from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useDemoAuth } from "../auth/DemoAuthContext";
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = () => {
   const { isAuthenticated } = useDemoAuth();
   const location = useLocation();
 
@@ -10,7 +10,7 @@ const ProtectedRoute = ({ children }) => {
     return <Navigate to="/" replace state={{ from: location }} />;
   }
 
-  return children;
+  return <Outlet />;
 };
 
 export default ProtectedRoute;
