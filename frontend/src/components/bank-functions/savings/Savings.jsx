@@ -2,8 +2,8 @@ import React from "react";
 import WorkspacePage from "../../layout/WorkspacePage";
 
 const Savings = () => {
-  const [goal,setGoal]=React.useState("Reserva de emergência");
-  const [amount,setAmount]=React.useState("15000");
+  const goal = "Reserva de emergência";
+  const amount = "15000";
   const [notice,setNotice]=React.useState("");
   const progress= Math.min(100,Math.round((Number(amount)/20000)*100));
   return (
