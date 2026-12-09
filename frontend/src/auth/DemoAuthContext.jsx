@@ -27,7 +27,11 @@ const readStoredSession = () => {
     const session = JSON.parse(stored);
     return session?.user?.isDemo === true ? session.user : null;
   } catch {
-    window.localStorage.removeItem(STORAGE_KEY);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Browser storage can be disabled; the session can still be used in memory.
+    }
     return null;
   }
 };
